@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Mensajes - Eyefind</title>
+
+    <script>
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+    </script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="mensaje.css">
+
+    <link rel="icon" type="image/png" href="imagenes/favicon.png">
+</head>
+<body>
+
+    <div class="bg-glow-orb orb-1"></div>
+    <div class="bg-glow-orb orb-2"></div>
+
+    <div class="interface-container view-chats" id="interfaceContainer">
+        
+        <aside class="sidebar-left">
+            <div class="sidebar-header">
+                <a href="../menu/menu.html" class="nav-btn-main">
+                    <div class="nav-icon-box"><img src="emoticonos/inicio.png" alt="Inicio"></div>
+                    <span>INICIO</span>
+                </a>
+                <div class="avatar-ring">
+                    <div class="avatar-inner"><span>TU FOTO DE PERFIL</span></div>
+                </div>
+            </div>
+
+            <div class="search-box-premium">
+                <span class="search-glass-icon">🔍</span>
+                <input type="text" placeholder="Buscar un amigo...">
+            </div>
+
+            <h3 class="chat-section-divider">CHATS ACTIVOS</h3>
+            
+            <div class="chat-list-scroll">
+                <div class="chat-card active-chat" id="openChatBtn">
+                    <div style="position: relative;">
+                        <div class="mini-avatar" style="background: #4c1d95; color: white;"><span>U1</span></div>
+                        <div class="badge-online-pulse"></div>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-header-info">
+                            <h4>USUARIO 1</h4>
+                            <span class="chat-time">Ahora</span>
+                        </div>
+                        <p class="card-preview-text">MENSAJE</p>
+                    </div>
+                </div>
+
+                <div class="chat-card">
+                    <div class="mini-avatar"><span>US</span></div>
+                    <div class="card-content">
+                        <div class="card-header-info">
+                            <h4>USUARIO</h4>
+                            <span class="chat-time">10m</span>
+                        </div>
+                        <p class="card-preview-text">MENSAJE</p>
+                    </div>
+                </div>
+
+                <div class="chat-card">
+                    <div class="mini-avatar"><span>US</span></div>
+                    <div class="card-content">
+                        <div class="card-header-info">
+                            <h4>USUARIO</h4>
+                            <span class="chat-time">Ayer</span>
+                        </div>
+                        <p class="card-preview-text status-replied">✓ RESPONDIDO</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <main class="chat-main-window">
+            <header class="main-chat-header">
+                <div class="active-profile-meta">
+                    <button class="back-mobile-btn" id="backToChatsBtn">←</button>
+                    <div class="active-avatar-glow"><span>U1</span></div>
+                    <div class="active-identity">
+                        <h3>USUARIO 1</h3>
+                        <span class="status-text-live">En línea</span>
+                    </div>
+                </div>
+                
+            </header>
+
+            <div class="messages-viewport" id="chatMessages">
+                <div class="msg-row incoming-row">
+                    <div class="msg-bubble-premium">
+                        <p>Hola, ¿cómo estás?</p>
+                        <span class="msg-timestamp">18:30</span>
+                    </div>
+                </div>
+
+                <div class="msg-row outgoing-row">
+                    <div class="msg-bubble-premium">
+                        <p>¡Todo bien! ¿Y tú? Mira los nuevos botones multimedia con aura neón. ⚡</p>
+                        <span class="msg-timestamp">18:31</span>
+                    </div>
+                </div>
+            </div>
+
+            <footer class="chat-dock-footer">
+                <div class="dock-container">
+                    <div class="dock-media-group">
+                        <button class="dock-action-btn neon-btn-cam"><img src="emoticonos/camara.png" alt="Cámara"></button>
+                        <button class="dock-action-btn neon-btn-gal"><img src="emoticonos/galeria.png" alt="Galería"></button>
+                        <button class="dock-action-btn neon-btn-mic"><img src="emoticonos/microfono.png" alt="Micrófono"></button>
+                    </div>
+                    <div class="dock-input-field">
+                        <input type="text" id="messageInput" placeholder="Escribe un mensaje elegante...">
+                        <button class="dock-emoji-btn"><img src="emoticonos/emoji.png" alt="Emoji"></button>
+                    </div>
+                    <button class="dock-send-btn" id="sendBtn"><img src="emoticonos/enviar.png" alt="Enviar"></button>
+                </div>
+            </footer>
+        </main>
+
+        <aside class="sidebar-right">
+            <div class="profile-showcase">
+                <div class="showcase-avatar-container">
+                    <div class="showcase-avatar"><span>U1</span></div>
+                    <div class="showcase-pulse-badge"></div>
+                </div>
+                <h3 class="showcase-name">NOMBRE</h3>
+                <span class="showcase-role">Miembro de la Red</span>
+            </div>
+
+            <div class="security-card-glass">
+                <div class="shield-icon">🛡️</div>
+                <p class="security-text">Tus conversaciones están seguras con nosotros</p>
+            </div>
+
+            <div class="branding-showcase-footer">
+                <div class="mascot-frame-neon">
+                    <img src="imagenes/mascota.jpeg" alt="Mascota" class="mascot-img">
+                </div>
+                <span class="premium-brand-text">ENYEFIND</span>
+            </div>
+        </aside>
+
+    </div>
+
+    <script src="mensaje.js"></script>
+</body>
+</html>

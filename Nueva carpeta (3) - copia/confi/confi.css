@@ -1,0 +1,309 @@
+/* ==========================================================================
+   1. VARIABLES DE TEMA (MODO CLARO / MODO OSCURO PURE AMOLED)
+   ========================================================================== */
+:root {
+    /* MODO CLARO TECH */
+    --bg-main: #f4f6f9;
+    --bg-card: #ffffff;
+    --text-title: #001e82;
+    --text-body: #1e293b;
+    --bar-bg: linear-gradient(135deg, #ffffff, #f1f5f9);
+    --bar-border: #cbd5e1;
+    --icon-container: #ffffff;
+    
+    /* Neón Fijo y Hover para los Logos (Modo Claro) */
+    --logo-neon: 0 0 10px rgba(0, 30, 130, 0.2);
+    --logo-neon-hover: 0 0 20px rgba(54, 17, 250, 0.7);
+    
+    --glow-effect: rgba(0, 30, 130, 0.12);
+    --hover-bar-bg: linear-gradient(135deg, #3611fa, #00d2ff);
+}
+
+[data-theme="dark"] {
+    /* MODO OSCURO NEGRO ABSOLUTO PRO */
+    --bg-main: #000000;       
+    --bg-card: #0a0a0d;       
+    --text-title: #00d2ff;    
+    --text-body: #ffffff;    
+    --bar-bg: linear-gradient(135deg, #121217, #07070a);
+    --bar-border: #222226;    
+    --icon-container: rgba(0, 0, 0, 0.7);
+    
+    /* Neón Fijo y Hover para los Logos (Cian Eléctrico Amoled) */
+    --logo-neon: 0 0 14px rgba(0, 210, 255, 0.5), inset 0 0 8px rgba(0, 210, 255, 0.2);
+    --logo-neon-hover: 0 0 25px rgba(0, 210, 255, 1), inset 0 0 12px rgba(0, 210, 255, 0.5);
+    
+    --glow-effect: rgba(0, 210, 255, 0.4); 
+    --hover-bar-bg: linear-gradient(135deg, #001e82, #00d2ff);
+}
+
+/* ==========================================================================
+   2. ESTILOS BASE Y RESET (PANTALLA COMPLETA)
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Montserrat', sans-serif;
+    /* Transiciones suaves globales para el cambio de modo y efectos hover */
+    transition: background 0.4s cubic-bezier(0.4, 0, 0.2, 1), 
+                border-color 0.4s ease, 
+                color 0.4s ease, 
+                box-shadow 0.3s ease, 
+                transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden; /* Elimina barras de desplazamiento externas en PC */
+    background-color: var(--bg-main);
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Contenedor principal que ocupa toda la pantalla en computadoras */
+.menu-container {
+    width: 100vw;
+    height: 100vh;
+    background-color: var(--bg-card);
+    display: flex;
+    flex-direction: column;
+    padding: 50px 80px;
+    border: none;
+    border-radius: 0;
+    overflow-y: auto; /* Permite scroll interno si la resolución es muy baja */
+}
+
+/* ==========================================================================
+   3. ENCABEZADO (ESTILO DASHBOARD PC)
+   ========================================================================== */
+.menu-header {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    padding-bottom: 30px;
+    margin-bottom: 45px;
+    border-bottom: 2px solid var(--bar-border);
+    flex-shrink: 0; 
+}
+
+.logo-wrapper {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: #001354;
+    border: 3px solid var(--text-title);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.24);
+}
+
+.profile-logo {
+    width: 90%;
+    height: 90%;
+    object-fit: contain;
+}
+
+.header-text h1 {
+    font-size: 2.6rem;
+    font-weight: 700;
+    color: var(--text-title);
+    letter-spacing: 1px;
+    line-height: 1.1;
+}
+
+.header-text h2 {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--text-body);
+    opacity: 0.8;
+    text-transform: uppercase;
+    letter-spacing: 2.5px;
+    margin-top: 4px;
+}
+
+/* ==========================================================================
+   4. CASILLAS / GRID DE MENÚ INTERACTIVO
+   ========================================================================== */
+.grid-menu {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* 2 Columnas perfectas equidistantes */
+    gap: 24px;
+    align-content: start;
+    flex-grow: 1; 
+}
+
+.btn-menu {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: 68px; /* Altura ideal estilizada */
+    background: var(--bar-bg);
+    border: 2px solid var(--bar-border);
+    border-radius: 20px;
+    padding: 0 24px;
+    cursor: pointer;
+    position: relative;
+}
+
+/* Contenedor cuadrado del Emoticono con efecto Neón Fijo */
+.icon-bg {
+    width: 44px;
+    height: 44px;
+    background-color: var(--icon-container);
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    border: 2px solid var(--text-title); 
+    box-shadow: var(--logo-neon); 
+}
+
+.icon-bg img {
+    width: 80%;
+    height: 80%;
+    object-fit: contain;
+}
+
+/* Texto de cada opción */
+.btn-text {
+    flex: 1;
+    text-align: left;
+    padding-left: 20px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text-body);
+    letter-spacing: 0.5px;
+}
+
+/* ==========================================================================
+   5. EFECTOS HOVER Y SELECCIÓN (CUANDO PASAS EL RATÓN / CLICS)
+   ========================================================================== */
+.btn-menu:hover {
+    transform: translateY(-4px) scale(1.015);
+    background: var(--hover-bar-bg); 
+    border-color: transparent;
+    box-shadow: 0 12px 25px var(--glow-effect);
+}
+
+/* El texto se ilumina en blanco sobre el degradado dinámico */
+.btn-menu:hover .btn-text {
+    color: #ffffff !important;
+}
+
+/* El neón del logo incrementa su brillo drásticamente al pasar el ratón */
+.btn-menu:hover .icon-bg {
+    background-color: #ffffff;
+    transform: scale(1.08);
+    border-color: #ffffff;
+    box-shadow: var(--logo-neon-hover); 
+}
+
+.btn-menu:active {
+    transform: translateY(-1px) scale(1);
+}
+
+/* Botón Exclusivo de Cerrar Sesión (Esquema Rojo de Alerta) */
+.btn-logout .icon-bg {
+    border-color: #ff3333;
+    box-shadow: 0 0 10px rgba(255, 51, 51, 0.3);
+}
+.btn-logout:hover {
+    background: linear-gradient(135deg, #ff3333, #b90000);
+    box-shadow: 0 12px 25px rgba(255, 51, 51, 0.4);
+}
+.btn-logout:hover .icon-bg {
+    border-color: #ffffff;
+    box-shadow: 0 0 22px #ff3333, inset 0 0 10px #ff3333;
+}
+
+/* ==========================================================================
+   6. RESPONSIVE DESIGN (TRANSFORMACIÓN COMPLETA PARA SMARTPHONES)
+   ========================================================================== */
+@media (max-width: 768px) {
+    html, body {
+        overflow-x: hidden;
+        overflow-y: auto;   /* Permite scroll natural en pantallas móviles */
+        height: auto;
+        min-height: 100vh;
+    }
+
+    body {
+        align-items: flex-start;
+        padding: 20px 0; /* Separa la app de los bordes del dispositivo */
+    }
+
+    /* El contenedor pasa de pantalla completa a una tarjeta centrada tipo App nativa */
+    .menu-container {
+        width: 92vw;
+        height: auto;
+        margin: 0 auto;
+        padding: 30px 20px;
+        border-radius: 28px; /* Bordes redondeados elegantes para smartphones */
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.35);
+        border: 1px solid var(--bar-border);
+    }
+
+    /* Centrado total del header en el teléfono */
+    .menu-header {
+        flex-direction: column;
+        text-align: center;
+        gap: 12px;
+        margin-bottom: 30px;
+        padding-bottom: 22px;
+    }
+
+    /* Reducción proporcional de la mascota */
+    .logo-wrapper {
+        width: 82px;
+        height: 82px;
+        box-shadow: 0 6px 15px rgba(0, 0, 0, 0.18);
+    }
+
+    /* SOLUCIÓN AL TEXTO: Escalado perfecto para que no se amontone en móviles */
+    .header-text h1 {
+        font-size: 1.65rem; 
+        letter-spacing: 0.5px;
+    }
+
+    /* Subtítulo "CONFIGURACIÓN" nítido e independiente */
+    .header-text h2 {
+        font-size: 0.95rem;
+        letter-spacing: 2px;
+        margin-top: 5px;
+        font-weight: 700;
+        color: var(--text-title); /* Usa el color de resalte dinámico */
+    }
+
+    /* El menú pasa fluidamente a 1 sola columna vertical */
+    .grid-menu {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    /* Dimensiones estilizadas para pulsar cómodamente con el dedo */
+    .btn-menu {
+        height: 58px;
+        padding: 0 16px;
+        border-radius: 16px;
+    }
+
+    .icon-bg {
+        width: 40px;
+        height: 40px;
+        border-width: 1.5px;
+    }
+
+    .btn-text {
+        font-size: 0.95rem;
+        padding-left: 14px;
+    }
+}

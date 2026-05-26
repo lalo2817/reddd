@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EYENFIND</title>
+    
+    <script>
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+    </script>
+
+    <link rel="stylesheet" href="menu.css">
+    <link rel="icon" href="imagen/favicon.png">
+</head>
+<body>
+
+    <button class="menu-toggle" id="menuToggle">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+    <header class="mobile-header">
+        <a href="#" class="search-container-mobile">
+            <img src="emoticonos/buscar.png" alt="Buscar" class="icon-search">
+        </a>
+        <a href="#" class="profile-trigger-mobile">
+            <img src="emoticonos/perfil.png" alt="Perfil" class="avatar-sm">
+        </a>
+        <a href="../mensajes/mensaje.html" class="chat-trigger-mobile">
+            <img src="emoticonos/mensaje.png" alt="Mensajes" class="icon-msg">
+        </a>
+    </header>
+
+    <div class="app-container">
+        
+        <aside class="sidebar" id="sidebar">
+            <div class="logo-container">
+                <img src="imagen/mascota.jpeg" alt="Mascota" class="mascota">
+                <h2 class="brand-title">EYENFIND</h2>
+            </div>
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active">
+                    <img src="emoticonos/inicio.png" alt="Inicio"> <span>INICIO</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <img src="emoticonos/amigos.png" alt="Amigos"> <span>AMIGOS</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <img src="emoticonos/grupo.png" alt="Grupo"> <span>GRUPO</span>
+                </a>
+                <a href="../mensajes/mensaje.html" class="nav-item">
+                    <img src="emoticonos/mensaje.png" alt="Mensajes"> <span>MENSAJES</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <img src="emoticonos/videos.png" alt="Videos"> <span>VIDEOS</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <img src="emoticonos/notificacion.png" alt="Notificaciones"> <span>NOTIFICACIÓN</span>
+                </a>
+                <a href="../confi/confi.html" class="nav-item">
+                    <img src="emoticonos/connfi.png" alt="Configuración"> <span>CONFIGURACIÓN</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <p>CONOCE GENTE, CONOCE NUEVOS MUNDOS</p>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <div class="top-bar">
+                <h3 class="welcome-text"><span class="user-highlight">HEY, (NOMBRE DEL USUARIO) BIENVENIDO.</span></h3>
+                <div class="search-box">
+                    <img src="emoticonos/buscar.png" alt="Buscar">
+                    <input type="text" placeholder="¿Qué deseas buscar?">
+                </div>
+                <div class="profile-card">
+                    <div class="avatar">
+                        <img src="emoticonos/perfil.png" alt="Foto">
+                    </div>
+                    <span>MIRA TU PERFIL</span>
+                </div>
+            </div>
+
+            <section class="feed">
+                <div class="post-card">
+                    <div class="post-header">
+                        <div class="user-avatar">U1</div>
+                        <div class="post-meta">
+                            <h4>Usuario 1</h4>
+                            <span>Hace 12 min</span>
+                        </div>
+                    </div>
+                    <div class="post-body">
+                        <p class="post-text">Compartiendo una excelente mañana con el equipo de desarrollo. ¡Se vienen cosas grandes! 🚀</p>
+                        <div class="media-container photo-bg">
+                            <span class="media-tag">PUBLICACIÓN FOTO</span>
+                        </div>
+                    </div>
+                    <div class="post-actions">
+                        <button class="action-btn">❤️ Me gusta</button>
+                        <button class="action-btn">💬 Comentar</button>
+                        <button class="action-btn">🔄 Compartir</button>
+                    </div>
+                </div>
+
+                <div class="post-card">
+                    <div class="post-header">
+                        <div class="user-avatar">U2</div>
+                        <div class="post-meta">
+                            <h4>Usuario 2</h4>
+                            <span>Hace 2 horas</span>
+                        </div>
+                    </div>
+                    <div class="post-body">
+                        <p class="post-text">Un pequeño adelanto del nuevo setup para los streams de programación de esta noche. Nos vemos a las 8:00 PM. 💻✨</p>
+                        <div class="media-container video-bg">
+                            <div class="play-button">▶</div>
+                            <span class="media-tag">PUBLICACIÓN VIDEO</span>
+                        </div>
+                    </div>
+                    <div class="post-actions">
+                        <button class="action-btn">❤️ Me gusta</button>
+                        <button class="action-btn">💬 Comentar</button>
+                        <button class="action-btn">🔄 Compartir</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <aside class="messages-sidebar">
+            <h3 class="sidebar-title">MENSAJES</h3>
+            <div class="chat-list">
+                <a href="../mensajes/mensaje.html" style="text-decoration: none; color: inherit;">
+                    <div class="chat-item">
+                        <div class="mini-avatar">U1</div>
+                        <div class="chat-info">
+                            <div class="chat-header-row">
+                                <span class="chat-name">Usuario 1</span>
+                                <span class="chat-time">10:45 AM</span>
+                            </div>
+                            <p class="chat-preview">Hola</p>
+                        </div>
+                    </div>
+                </a>
+                <a href="../mensajes/mensaje.html" style="text-decoration: none; color: inherit;">
+                    <div class="chat-item unread">
+                        <div class="mini-avatar">U2</div>
+                        <div class="chat-info">
+                            <div class="chat-header-row">
+                                <span class="chat-name">Usuario 2</span>
+                                <span class="chat-time">9:12 AM</span>
+                            </div>
+                            <p class="chat-preview typing-text">Escribiendo...</p>
+                        </div>
+                    </div>
+                </a>
+                <a href="../mensajes/mensaje.html" style="text-decoration: none; color: inherit;">
+                    <div class="chat-item">
+                        <div class="mini-avatar">U3</div>
+                        <div class="chat-info">
+                            <div class="chat-header-row">
+                                <span class="chat-name">Usuario 3</span>
+                                <span class="chat-time">Ayer</span>
+                            </div>
+                            <p class="chat-preview">¿Qué más, bro?</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </aside>
+
+    </div>
+
+    <script>
+        const menuToggle = document.getElementById('menuToggle');
+        const sidebar = document.getElementById('sidebar');
+        
+        menuToggle.addEventListener('click', () => {
+            sidebar.classList.toggle('active');
+            menuToggle.classList.toggle('open');
+        });
+    </script>
+</body>
+</html>

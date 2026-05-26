@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configuración - Eyefind</title>
+    
+    <script>
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+    </script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="confi.css">
+    <link rel="icon" type="image/jpeg" href="imagenes/favicon.png">
+</head>
+<body>
+
+    <div class="menu-container">
+        
+        <header class="menu-header">
+            <div class="logo-wrapper">
+                <img src="imagenes/mascota.jpeg" alt="Eyefind Logo" class="profile-logo">
+            </div>
+            <div class="header-text">
+                <h1>WELCOME, EYEFIND</h1>
+                <h2>MENU</h2>
+            </div>
+        </header>
+
+        <main class="grid-menu">
+            
+            <button class="btn-menu">
+                <div class="icon-bg"><img src="emoticonos/amigos.png" alt="Amigos"></div>
+                <span class="btn-text">AMIGOS</span>
+            </button>
+
+            <button class="btn-menu">
+                <div class="icon-bg"><img src="emoticonos/perfil.png" alt="Perfil"></div>
+                <span class="btn-text">VER TU PERFIL</span>
+            </button>
+
+            <button class="btn-menu">
+                <div class="icon-bg"><img src="emoticonos/grupo.png" alt="Grupos"></div>
+                <span class="btn-text">GRUPOS</span>
+            </button>
+
+            <a href="../menu/menu.html" class="btn-menu" style="text-decoration: none;">
+                <div class="icon-bg"><img src="emoticonos/inicio.png" alt="Inicio"></div>
+                <span class="btn-text">INICIO</span>
+            </a>
+
+            <button class="btn-menu">
+                <div class="icon-bg"><img src="emoticonos/videos.png" alt="Videos"></div>
+                <span class="btn-text">VER VIDEOS</span>
+            </button>
+
+            <button class="btn-menu" id="theme-toggle">
+                <div class="icon-bg"><img src="emoticonos/modo oscuro claro.png" alt="Tema"></div>
+                <span class="btn-text">MODO CLARO / OSCURO</span>
+            </button>
+
+            <button class="btn-menu">
+                <div class="icon-bg"><img src="emoticonos/buscar.png" alt="Buscar"></div>
+                <span class="btn-text">BUSCAR</span>
+            </button>
+
+            <a href="../mensajes/mensaje.html" class="btn-menu" style="text-decoration: none;">
+                <div class="icon-bg"><img src="emoticonos/mensaje.png" alt="Mensajes"></div>
+                <span class="btn-text">MENSAJES</span>
+            </a>
+
+            <button class="btn-menu">
+                <div class="icon-bg"><img src="emoticonos/notificacion.png" alt="Notificaciones"></div>
+                <span class="btn-text">NOTIFICACIONES</span>
+            </button>
+
+            <button class="btn-menu btn-logout">
+                <div class="icon-bg"><img src="emoticonos/cerrar sesion.png" alt="Cerrar Sesión"></div>
+                <span class="btn-text">CERRAR SESIÓN</span>
+            </button>
+
+        </main>
+    </div>
+
+    <script src="confi.js"></script>
+</body>
+</html>
